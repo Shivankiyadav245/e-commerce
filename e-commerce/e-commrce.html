@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AstraMart — E-Commerce</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#0F1222;          /* dark bg */
+      --card:#1C2033;         /* dark card */
+      --txt:#E7E9F5;          /* text */
+      --muted:#A6ABBE;        /* muted */
+      --brand:#FF7A00;        /* orange */
+      --accent:#FFD441;       /* warm yellow */
+    }
+    body{ background: radial-gradient(1200px 600px at 10% -10%, #1d2340 0%, var(--ink) 60%); color:var(--txt);}
+    .navbar, .offcanvas, .modal-content { background:var(--card); color:var(--txt); }
+    .nav-link, .navbar-brand{ color:var(--txt)!important; }
+    .nav-link:hover{ color:var(--accent)!important; }
+    .brand-grad{ background: linear-gradient(90deg,var(--brand),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .btn-brand{ background: linear-gradient(90deg,var(--brand),var(--accent)); border:0; color:#111; font-weight:700; }
+    .btn-brand:hover{ filter:brightness(0.95); color:#111; }
+    .btn-ghost{ border:1px solid #2b3150; color:var(--txt); }
+    .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+    .card{ background:rgba(28,32,51,0.8); border:1px solid #2b3150; }
+    .card:hover{ transform: translateY(-3px); transition:.2s; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+    .price{ color:var(--accent); font-weight:700; }
+    .badge-glow{ background:linear-gradient(90deg,#1e253f,#2a3155); border:1px solid #394069; color:#cbd3ff; }
+    .form-control, .form-select{ background:#171a2b; color:var(--txt); border:1px solid #303656; }
+    .form-control:focus, .form-select:focus{ border-color:var(--accent); box-shadow:0 0 0 .25rem rgba(255,212,65,.15); }
+    .hr-soft{ border-top:1px dashed #303656;}
+    .footer{ background:#0c0f1e; color:#9ba3c7; }
+    .rating i{ color:#ffcc40; }
+    .chip{ background:#151a2e; border:1px solid #2c345a; padding:.25rem .6rem; border-radius:50px; color:#c7ccee; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom border-secondary-subtle">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold fs-4" href="#"><span class="brand-grad">AstraMart</span></a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMain" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        </ul>
+        <form class="d-flex me-3" role="search">
+          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search products...">
+        </form>
+        <button class="btn btn-ghost me-2" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+          <i class="bi bi-bag me-1"></i> Cart <span id="cartCount" class="badge text-bg-warning ms-1">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="chip">Free Shipping over ₹999</span>
+        <h1 class="display-5 fw-bold mt-3">Premium Shopping, <span class="brand-grad">Lightning Fast</span>.</h1>
+        <p class="lead text-secondary">Discover new arrivals, trending gadgets, fashion & more — crafted for a seamless checkout experience.</p>
+        <div class="d-flex gap-2">
+          <a href="#products" class="btn btn-brand btn-lg"><i class="bi bi-lightning-charge me-1"></i> Shop Now</a>
+          <a href="#categories" class="btn btn-ghost btn-lg"><i class="bi bi-grid me-1"></i> Browse Categories</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img class="img-fluid rounded-4 border border-secondary" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1400&auto=format&fit=crop" alt="Hero">
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories -->
+  <section id="categories" class="container py-4">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="h3 fw-bold">Shop by <span class="brand-grad">Category</span></h2>
+      <div class="d-flex gap-2">
+        <span class="chip">Trending</span>
+        <span class="chip">Best Value</span>
+        <span class="chip">New</span>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <a href="#products" data-category="Shoes" class="card p-3 text-decoration-none category-link">
+          <img class="rounded mb-3" src="https://picsum.photos/seed/shoes/400/250" alt="">
+          <div class="fw-semibold text-white">Shoes</div>
+          <small class="text-secondary">Sports, Casual, Sneakers</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="#products" data-category="Apparel" class="card p-3 text-decoration-none category-link">
+          <img class="rounded mb-3" src="https://picsum.photos/seed/apparel/400/250" alt="">
+          <div class="fw-semibold text-white">Apparel</div>
+          <small class="text-secondary">Tees, Hoodies, Jackets</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="#products" data-category="Accessories" class="card p-3 text-decoration-none category-link">
+          <img class="rounded mb-3" src="https://picsum.photos/seed/bag/400/250" alt="">
+          <div class="fw-semibold text-white">Accessories</div>
+          <small class="text-secondary">Bags, Belts, Caps</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-3">
+        <a href="#products" data-category="Gadgets" class="card p-3 text-decoration-none category-link">
+          <img class="rounded mb-3" src="https://picsum.photos/seed/gadget/400/250" alt="">
+          <div class="fw-semibold text-white">Gadgets</div>
+          <small class="text-secondary">Audio, Smart, Wearables</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr-soft container my-5">
+
+  <!-- Filters -->
+  <section class="container">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-3">
+        <label class="form-label">Category</label>
+        <select id="filterCategory" class="form-select">
+          <option value="All">All</option>
+          <option>Shoes</option>
+          <option>Apparel</option>
+          <option>Accessories</option>
+          <option>Gadgets</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Sort by</label>
+        <select id="sortBy" class="form-select">
+          <option value="popularity">Popularity</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="new">New Arrivals</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Search</label>
+        <input id="searchBar" class="form-control" placeholder="Type product name...">
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="container py-4">
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <h2 class="h3 fw-bold">Featured <span class="brand-grad">Products</span></h2>
+      <small class="text-secondary" id="resultCount"></small>
+    </div>
+    <div id="productGrid" class="row g-3"><!-- JS injects cards --></div>
+
+
+    <div class="container my-5">
+  <h2 class="text-center mb-4">Our Products</h2>
+  <div class="row">
+    <!-- Product Card Start -->
+    <!-- Repeat this block for each product -->
+    <!-- Product 1 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 1">
+        <div class="card-body">
+          <h5 class="card-title">Product 1</h5>
+          <p class="card-text">This is an amazing product that you'll love!</p>
+          <p class="fw-bold">$10.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 2">
+        <div class="card-body">
+          <h5 class="card-title">Product 2</h5>
+          <p class="card-text">High-quality product for your daily needs.</p>
+          <p class="fw-bold">$12.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 3">
+        <div class="card-body">
+          <h5 class="card-title">Product 3</h5>
+          <p class="card-text">Top-selling item loved by customers.</p>
+          <p class="fw-bold">$15.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 4">
+        <div class="card-body">
+          <h5 class="card-title">Product 4</h5>
+          <p class="card-text">Premium quality product for everyone.</p>
+          <p class="fw-bold">$20.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 5">
+        <div class="card-body">
+          <h5 class="card-title">Product 5</h5>
+          <p class="card-text">Durable and stylish product at a great price.</p>
+          <p class="fw-bold">$18.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 6">
+        <div class="card-body">
+          <h5 class="card-title">Product 6</h5>
+          <p class="card-text">High performance product for daily use.</p>
+          <p class="fw-bold">$25.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 7">
+        <div class="card-body">
+          <h5 class="card-title">Product 7</h5>
+          <p class="card-text">Trendy product that’s worth every penny.</p>
+          <p class="fw-bold">$30.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 8">
+        <div class="card-body">
+          <h5 class="card-title">Product 8</h5>
+          <p class="card-text">Affordable and reliable product choice.</p>
+          <p class="fw-bold">$22.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 9 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 9">
+        <div class="card-body">
+          <h5 class="card-title">Product 9</h5>
+          <p class="card-text">Stylish design and long-lasting product.</p>
+          <p class="fw-bold">$28.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 10 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 10">
+        <div class="card-body">
+          <h5 class="card-title">Product 10</h5>
+          <p class="card-text">Perfect product to meet your expectations.</p>
+          <p class="fw-bold">$35.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Similarly, Copy This Block and Change Details for Product 11 to 30 -->
+
+    <!-- Product 11 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 11">
+        <div class="card-body">
+          <h5 class="card-title">Product 11</h5>
+          <p class="card-text">Awesome product with high demand.</p>
+          <p class="fw-bold">$40.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 12 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 12">
+        <div class="card-body">
+          <h5 class="card-title">Product 12</h5>
+          <p class="card-text">One of the top-rated products this year.</p>
+          <p class="fw-bold">$38.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 13 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 13">
+        <div class="card-body">
+          <h5 class="card-title">Product 13</h5>
+          <p class="card-text">High-end product for premium customers.</p>
+          <p class="fw-bold">$50.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 14 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 14">
+        <div class="card-body">
+          <h5 class="card-title">Product 14</h5>
+          <p class="card-text">Exclusive product for special customers.</p>
+          <p class="fw-bold">$55.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 15 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 15">
+        <div class="card-body">
+          <h5 class="card-title">Product 15</h5>
+          <p class="card-text">Perfect blend of quality and price.</p>
+          <p class="fw-bold">$60.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 16 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 16">
+        <div class="card-body">
+          <h5 class="card-title">Product 16</h5>
+          <p class="card-text">A product worth investing in.</p>
+          <p class="fw-bold">$65.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 17 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 17">
+        <div class="card-body">
+          <h5 class="card-title">Product 17</h5>
+          <p class="card-text">Top-selling item with excellent reviews.</p>
+          <p class="fw-bold">$70.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 18 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 18">
+        <div class="card-body">
+          <h5 class="card-title">Product 18</h5>
+          <p class="card-text">Perfect gift for your loved ones.</p>
+          <p class="fw-bold">$75.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 19 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 19">
+        <div class="card-body">
+          <h5 class="card-title">Product 19</h5>
+          <p class="card-text">Stylish product, limited stock available.</p>
+          <p class="fw-bold">$80.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 20 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 20">
+        <div class="card-body">
+          <h5 class="card-title">Product 20</h5>
+          <p class="card-text">Elegant and stylish product.</p>
+          <p class="fw-bold">$85.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 21 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 21">
+        <div class="card-body">
+          <h5 class="card-title">Product 21</h5>
+          <p class="card-text">Affordable option with premium features.</p>
+          <p class="fw-bold">$90.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 22 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 22">
+        <div class="card-body">
+          <h5 class="card-title">Product 22</h5>
+          <p class="card-text">High-quality product with unique design.</p>
+          <p class="fw-bold">$95.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 23 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 23">
+        <div class="card-body">
+          <h5 class="card-title">Product 23</h5>
+          <p class="card-text">Trending product of the month.</p>
+          <p class="fw-bold">$100.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 24 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 24">
+        <div class="card-body">
+          <h5 class="card-title">Product 24</h5>
+          <p class="card-text">Best in class and highly recommended.</p>
+          <p class="fw-bold">$105.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 25 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 25">
+        <div class="card-body">
+          <h5 class="card-title">Product 25</h5>
+          <p class="card-text">Perfect product for gifting purposes.</p>
+          <p class="fw-bold">$110.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 26 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 26">
+        <div class="card-body">
+          <h5 class="card-title">Product 26</h5>
+          <p class="card-text">High-end product at the best price.</p>
+          <p class="fw-bold">$120.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 27 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 27">
+        <div class="card-body">
+          <h5 class="card-title">Product 27</h5>
+          <p class="card-text">Stylish product that suits everyone.</p>
+          <p class="fw-bold">$125.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 28 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 28">
+        <div class="card-body">
+          <h5 class="card-title">Product 28</h5>
+          <p class="card-text">Exclusive design with top quality.</p>
+          <p class="fw-bold">$130.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 29 -->
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Product 29">
+        <div class="card-body">
+          <h5 class="card-title">Product 29</h5>
+          <p class="card-text">Innovative product with unique features.</p>
+          <p class="fw-bold">$135.00</p>
+          <button class="btn btn-primary w-100">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- About / Footer -->
+  <section id="about" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h3 class="fw-bold">Why <span class="brand-grad">AstraMart</span>?</h3>
+        <p class="text-secondary">Fast deliveries, trusted payments, and curated collections. Built with performance and accessibility in mind.</p>
+        <ul class="text-secondary">
+          <li>Secure Payments (UPI / Cards / Wallets)</li>
+          <li>7-Day Easy Returns</li>
+          <li>24×7 Chat Support</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 class="mb-3">Newsletter</h5>
+          <p class="text-secondary">Get deals, drops & updates.</p>
+          <div class="d-flex gap-2">
+            <input class="form-control" placeholder="Your email">
+            <button class="btn btn-brand">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <div>© <span id="year"></span> AstraMart</div>
+      <div class="d-flex gap-3">
+        <a class="text-decoration-none text-secondary" href="#">Privacy</a>
+        <a class="text-decoration-none text-secondary" href="#">Terms</a>
+        <a class="text-decoration-none text-secondary" href="#">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title"><i class="bi bi-bag me-2"></i>Your Cart</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul id="cartList" class="list-group list-group-flush mb-3"></ul>
+      <div class="mt-auto">
+        <div class="d-flex justify-content-between align-items-center">
+          <strong>Total</strong>
+          <strong class="price" id="cartTotal">₹0</strong>
+        </div>
+        <div class="d-grid mt-3 gap-2">
+          <button class="btn btn-ghost" id="clearCart"><i class="bi bi-trash me-1"></i>Clear Cart</button>
+          <button class="btn btn-brand">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal fade" id="quickView" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-lg-6">
+              <img id="qvImg" class="w-100 h-100 object-fit-cover rounded-start" alt="">
+            </div>
+            <div class="col-lg-6 p-4">
+              <span id="qvCategory" class="badge badge-glow mb-2"></span>
+              <h4 id="qvTitle" class="fw-bold"></h4>
+              <div class="rating mb-1" id="qvRating"></div>
+              <div class="mb-2"><span id="qvPrice" class="price fs-4"></span> <small class="text-secondary" id="qvOld"></small></div>
+              <p class="text-secondary" id="qvDesc"></p>
+              <div class="d-flex gap-2">
+                <button id="qvAdd" class="btn btn-brand flex-fill"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+                <button class="btn btn-ghost" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data + JS -->
+  <script>
+    // Demo products
+    const PRODUCTS = [
+      {id:1, title:"Aero Runner Shoes", category:"Shoes", price:2499, oldPrice:3499, rating:4.6, img:"https://picsum.photos/seed/p1/600/400", desc:"Lightweight breathable sneakers for everyday runs."},
+      {id:2, title:"Orbit Wireless Earbuds", category:"Gadgets", price:1999, oldPrice:2799, rating:4.3, img:"https://picsum.photos/seed/p2/600/400", desc:"Crystal clear audio with long battery life."},
+      {id:3, title:"Nimbus Hoodie", category:"Apparel", price:1499, oldPrice:1999, rating:4.4, img:"https://picsum.photos/seed/p3/600/400", desc:"Ultra-soft fleece with modern fit."},
+      {id:4, title:"Voyager Backpack", category:"Accessories", price:1799, oldPrice:2399, rating:4.1, img:"https://picsum.photos/seed/p4/600/400", desc:"Water-resistant, laptop friendly, sleek design."},
+      {id:5, title:"Pulse Smartwatch", category:"Gadgets", price:3899, oldPrice:4499, rating:4.2, img:"https://picsum.photos/seed/p5/600/400", desc:"Health tracking, notifications, 7-day battery."},
+      {id:6, title:"Gravity Joggers", category:"Apparel", price:999, oldPrice:1299, rating:4.0, img:"https://picsum.photos/seed/p6/600/400", desc:"Stretchy, breathable, and durable."},
+      {id:7, title:"Street Low Sneakers", category:"Shoes", price:2299, oldPrice:2999, rating:4.5, img:"https://picsum.photos/seed/p7/600/400", desc:"Classic low-tops with cushioned sole."},
+      {id:8, title:"Alloy Sunglasses", category:"Accessories", price:799, oldPrice:999, rating:4.1, img:"https://picsum.photos/seed/p8/600/400", desc:"UV protection with lightweight frame."},
+      {id:9, title:"Echo Bluetooth Speaker", category:"Gadgets", price:1599, oldPrice:1999, rating:4.3, img:"https://picsum.photos/seed/p9/600/400", desc:"Rich bass, compact size, splash-proof."},
+      {id:10, title:"Breeze T-Shirt", category:"Apparel", price:699, oldPrice:899, rating:4.2, img:"https://picsum.photos/seed/p10/600/400", desc:"Soft cotton tee with breathable weave."},
+      {id:11, title:"Trail Running Shoes", category:"Shoes", price:2799, oldPrice:3599, rating:4.4, img:"https://picsum.photos/seed/p11/600/400", desc:"Aggressive grip for off-road adventures."},
+      {id:12, title:"Ranger Leather Belt", category:"Accessories", price:599, oldPrice:799, rating:4.0, img:"https://picsum.photos/seed/p12/600/400", desc:"Genuine leather with matte buckle."},
+    ];
+
+    const grid = document.getElementById('productGrid');
+    const resultCount = document.getElementById('resultCount');
+    const filterCategory = document.getElementById('filterCategory');
+    const sortBy = document.getElementById('sortBy');
+    const searchBar = document.getElementById('searchBar');
+    const searchInput = document.getElementById('searchInput');
+
+    const cart = [];
+    const cartList = document.getElementById('cartList');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    const qvModal = new bootstrap.Modal('#quickView');
+    const qvImg = document.getElementById('qvImg');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvCategory = document.getElementById('qvCategory');
+    const qvPrice = document.getElementById('qvPrice');
+    const qvOld = document.getElementById('qvOld');
+    const qvDesc = document.getElementById('qvDesc');
+    const qvRating = document.getElementById('qvRating');
+    const qvAdd = document.getElementById('qvAdd');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Render product cards
+    function stars(n){
+      const full = Math.round(n);
+      return '<span class="rating">' + Array.from({length:5},(_,i)=>`<i class="bi ${i<full?'bi-star-fill':'bi-star'}"></i>`).join('') + ` <small class="text-secondary">(${n})</small></span>`;
+    }
+
+    function cardTpl(p){
+      return `
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card h-100">
+          <img src="${p.img}" class="card-img-top" alt="${p.title}">
+          <div class="card-body d-flex flex-column">
+            <span class="badge badge-glow mb-2">${p.category}</span>
+            <h6 class="card-title mb-1">${p.title}</h6>
+            <div class="mb-2">${stars(p.rating)}</div>
+            <div class="mb-3"><span class="price">₹${p.price}</span> <small class="text-secondary text-decoration-line-through">₹${p.oldPrice}</small></div>
+            <div class="mt-auto d-grid gap-2">
+              <button class="btn btn-brand addBtn" data-id="${p.id}"><i class="bi bi-bag-plus me-1"></i>Add to Cart</button>
+              <button class="btn btn-ghost qvBtn" data-id="${p.id}"><i class="bi bi-eye me-1"></i>Quick View</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function render(){
+      let data = [...PRODUCTS];
+      // Text search (both bars)
+      const q = (searchBar.value || searchInput.value || '').toLowerCase().trim();
+      if(q) data = data.filter(p => p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+
+      // Category filter
+      const cat = filterCategory.value;
+      if(cat && cat !== 'All') data = data.filter(p => p.category === cat);
+
+      // Sort
+      switch (sortBy.value){
+        case 'price-asc': data.sort((a,b)=>a.price-b.price); break;
+        case 'price-desc': data.sort((a,b)=>b.price-a.price); break;
+        case 'new': data.reverse(); break;
+        default: /* popularity stub */ break;
+      }
+
+      grid.innerHTML = data.map(cardTpl).join('');
+      resultCount.textContent = `${data.length} results`;
+
+      // Bind buttons
+      document.querySelectorAll('.addBtn').forEach(btn=>btn.addEventListener('click',()=>addToCart(+btn.dataset.id)));
+      document.querySelectorAll('.qvBtn').forEach(btn=>btn.addEventListener('click',()=>openQuickView(+btn.dataset.id)));
+    }
+
+    // Category shortcuts
+    document.querySelectorAll('.category-link').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const cat = a.getAttribute('data-category');
+        filterCategory.value = cat;
+        setTimeout(()=>render(),0);
+      });
+    });
+
+    // Events
+    [filterCategory, sortBy, searchBar].forEach(el=>el.addEventListener('input', render));
+    searchInput.addEventListener('input', render);
+
+    // Cart logic
+    function addToCart(id, qty=1){
+      const prod = PRODUCTS.find(p=>p.id===id);
+      const row = cart.find(i=>i.id===id);
+      if(row){ row.qty += qty; } else { cart.push({id, qty:qty, ...prod}); }
+      updateCartUI();
+      // open cart
+      const canvas = bootstrap.Offcanvas.getOrCreateInstance('#cartCanvas'); canvas.show();
+    }
+
+    function removeFromCart(id){
+      const idx = cart.findIndex(i=>i.id===id);
+      if(idx>-1){ cart.splice(idx,1); updateCartUI(); }
+    }
+
+    function changeQty(id, delta){
+      const item = cart.find(i=>i.id===id);
+      if(!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      updateCartUI();
+    }
+
+    function formatINR(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+    function updateCartUI(){
+      cartList.innerHTML = cart.map(i=>`
+        <li class="list-group-item bg-transparent text-white d-flex align-items-center">
+          <img src="${i.img}" width="48" height="48" class="rounded me-2" alt="">
+          <div class="flex-grow-1">
+            <div class="small">${i.title}</div>
+            <div class="small text-secondary">${i.category}</div>
+            <div class="small price">${formatINR(i.price)} <small class="text-secondary text-decoration-line-through">₹${i.oldPrice}</small></div>
+          </div>
+          <div class="btn-group btn-group-sm me-2" role="group">
+            <button class="btn btn-ghost" onclick="changeQty(${i.id},-1)">−</button>
+            <button class="btn btn-ghost disabled">${i.qty}</button>
+            <button class="btn btn-ghost" onclick="changeQty(${i.id},1)">+</button>
+          </div>
+          <button class="btn btn-outline-danger btn-sm" onclick="removeFromCart(${i.id})"><i class="bi bi-x-lg"></i></button>
+        </li>
+      `).join('');
+
+      const total = cart.reduce((s,i)=>s + i.price*i.qty, 0);
+      cartTotal.textContent = formatINR(total);
+      cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0);
+    }
+
+    document.getElementById('clearCart').addEventListener('click', ()=>{
+      cart.length = 0; updateCartUI();
+    });
+
+    // Quick view
+    function openQuickView(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      qvImg.src = p.img;
+      qvTitle.textContent = p.title;
+      qvCategory.textContent = p.category;
+      qvPrice.textContent = `₹${p.price}`;
+      qvOld.textContent = `₹${p.oldPrice}`;
+      qvDesc.textContent = p.desc;
+      qvRating.innerHTML = (function(){ const full=Math.round(p.rating); return Array.from({length:5},(_,i)=>`<i class="bi ${i<full?'bi-star-fill':'bi-star'} text-warning"></i>`).join('') + ` <small class="text-secondary">(${p.rating})</small>`; })();
+      qvAdd.onclick = ()=>addToCart(p.id);
+      qvModal.show();
+    }
+
+    // initial render
+    render();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
